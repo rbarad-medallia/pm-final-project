@@ -1,48 +1,37 @@
-# Problem Hook & Value Proposition: [StreamLine / RouteLogic / your initiative]
+# Problem Hook & Value Proposition: StreamLine Spotlight
 
 > **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md` — part of your submission.
-> Do the lab in the **Module 1 · Exercise 2 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Exercise 1 discovery map lands in `strategic-map.md`.)
 
 ## 1. Chosen scenario
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+**Path:** StreamLine Spotlight (B2C)
 
-_One line on why you picked it._
+StreamLine is a global streaming platform with 15,000+ titles whose "more is better" strategy has stopped driving engagement, which makes it a clear case for testing whether curation can beat volume.
 
 ## 2. The strategic crisis
 
-_The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
-
-> If we do nothing for 12 months, the company will…
+> If we do nothing for 12 months, engagement will stay flat and churn will keep increasing, reducing customer satisfaction and overall revenue.
 
 ## 3. The moment of misery
 
-_The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
-
-> The user is currently forced to…
+> The user is currently forced to Google for recommendations, keep their own watchlists, ask friends what to watch, or open a competitor.
 
 ## 4. Problem hook
 
-_One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
-
-> We must solve [business risk] by addressing [user pain]…
+> We must solve the loss of our most loyal, high-value subscribers to curated rivals, and the engagement plateau and rising churn that come with it, by addressing the pain of film lovers who can't find great cinema in a 15,000-title warehouse they see as mid-tier.
 
 ## 5. Value proposition
 
-_Who it's for, the new value, and why it's urgent to launch now._
-
-> For **[who]**, we will **[value]** because **[urgent why]**.
+> For **quality-first film lovers who are tired of digging through a warehouse of mid-tier titles**, we will **give them Spotlight, a trusted, human-curated space of great cinema inside StreamLine**, because **engagement has plateaued, churn is rising among our most loyal viewers, and curated rivals are earning their trust every month we wait**.
 
 ## 6. Cold-read self-review
 
-_Read your hook back as a skeptical stakeholder. If you don't feel the urgency, that's your data._
-
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | _____ |
-| Is the moment of misery systemic, or just an edge case? | _____ |
-| Does the value proposition actually remove the obstacle? | _____ |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. The risk is extremely high because it hits the core of the business. |
+| Is the moment of misery systemic, or just an edge case? | Systemic. It is not an edge case: the numbers decline overall, not for one specific segment. |
+| Does the value proposition actually remove the obstacle? | Partly. Spotlight targets the right pain, but it feels like a fairly generic feature, and there may be better options to evaluate. |
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
