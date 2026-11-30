@@ -11,6 +11,7 @@
     --gray-bg: #f1efe8; --gray-fg: #444441; --gray-bd: #b4b2a9;
     --purple-bg: #eeedfe; --purple-fg: #3c3489; --purple-bd: #7f77dd;
     --coral-bg: #faece7; --coral-fg: #712b13; --coral-bd: #d85a30;
+    --amber-bg: #faeeda; --amber-fg: #633806; --amber-bd: #ba7517;
   }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 32px; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
@@ -31,6 +32,7 @@
   .action { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
   .state { background: var(--purple-bg); border-color: var(--purple-bd); color: var(--purple-fg); }
   .pain { background: var(--coral-bg); border-color: var(--coral-bd); color: var(--coral-fg); }
+  .metric { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
   ol.stages { padding-left: 20px; }
   ol.stages > li { margin-bottom: 16px; }
   ol.stages strong, .adv strong { font-weight: 600; }
@@ -50,35 +52,40 @@
   <p class="sub">StreamLine Spotlight: a trusted, human-curated space of great cinema inside StreamLine.</p>
 
   <div class="persona">
-    <p><strong>Persona:</strong> A film buff who wants his streaming service to behave like a knowledgeable curator.</p>
-    <p><strong>Goal:</strong> Find a hidden gem that fits his taste, without wading through the whole catalog.</p>
-    <p><strong>Friction:</strong> He watched one action film and the "Because you watched" row served him three more action sequels. "I'm not a genre, I'm a person. I miss when a human curator would surface a hidden gem."</p>
+    <p><strong>Persona:</strong> A Wanderer or Casual Browser who opens StreamLine without a title in mind and wants the service to behave like a knowledgeable curator.</p>
+    <p><strong>Goal:</strong> Find one great film worth tonight's viewing, without wading through the whole catalog or leaving StreamLine.</p>
+    <p><strong>Friction:</strong> Decision paralysis in a 15,000-title catalog, made worse when the "Because you watched" row serves three more action sequels after one action film. "I'm not a genre, I'm a person. I miss when a human curator would surface a hidden gem."</p>
+    <p><strong>Protected segment:</strong> Power Users, who already know what they want, must not lose weekly sessions because of Spotlight.</p>
   </div>
 
   <div class="timeline" role="list" aria-label="Four-stage future-state journey">
     <div class="stage" role="listitem">
       <div class="name"><b>1. Enter Spotlight</b><span>Arrive</span></div>
-      <div class="cell action"><b>User action</b>Taps Spotlight tab from home</div>
+      <div class="cell action"><b>User action</b>Taps Spotlight tab from the mobile or TV home screen</div>
       <div class="cell state"><b>Internal state</b>Weary, skeptical, hopeful</div>
       <div class="cell pain"><b>Pain addressed</b>Warehouse overload</div>
+      <div class="cell metric"><b>Metric to watch</b>Homepage drop-off (funnel)</div>
     </div>
     <div class="stage" role="listitem">
       <div class="name"><b>2. Discover a gem</b><span>Choose</span></div>
       <div class="cell action"><b>User action</b>Reads curator note, picks one film</div>
       <div class="cell state"><b>Internal state</b>Curious, feels understood</div>
       <div class="cell pain"><b>Pain addressed</b>Same-genre sequel loop</div>
+      <div class="cell metric"><b>Metric to watch</b>Browse-to-play conversion (leading)</div>
     </div>
     <div class="stage" role="listitem">
       <div class="name"><b>3. Watch and trust</b><span>Validate</span></div>
       <div class="cell action"><b>User action</b>Watches the pick to the end</div>
       <div class="cell state"><b>Internal state</b>Delighted, validated</div>
       <div class="cell pain"><b>Pain addressed</b>Distrust of the algorithm</div>
+      <div class="cell metric"><b>Metric to watch</b>Start-playing and 30+ minute watch rate (funnel)</div>
     </div>
     <div class="stage" role="listitem">
       <div class="name"><b>4. Return and reinforce</b><span>Habit</span></div>
       <div class="cell action"><b>User action</b>Returns for weekly picks, shares one</div>
       <div class="cell state"><b>Internal state</b>Loyal, proud advocate</div>
-      <div class="cell pain"><b>Pain addressed</b>Churn to curated rivals</div>
+      <div class="cell pain"><b>Pain addressed</b>Churn to curated rivals; the lift fading after week 1</div>
+      <div class="cell metric"><b>Metric to watch</b>Month 3 retention (north-star)</div>
     </div>
   </div>
 
@@ -107,7 +114,7 @@
     </li>
     <li><strong>Return and Reinforce</strong>
       <ul>
-        <li><strong>User Action:</strong> Returns for weekly picks and shares one &rarr; the habit forms inside StreamLine.</li>
+        <li><strong>User Action:</strong> Returns for weekly picks and shares one &rarr; the habit forms inside StreamLine. This is the answer to the novelty fade: Module 3 showed the first-week retention lift does not last to Month 3.</li>
         <li><strong>Internal State:</strong> Loyal advocate &rarr; StreamLine becomes the trusted source, not rivals.</li>
         <li><strong>Pain Point Addressed:</strong> Churn to curated rivals &rarr; in-app curation replaces Tom's emailed picks elsewhere.</li>
       </ul>
@@ -121,7 +128,7 @@
     <li><strong>Trust stays in-house.</strong> Trust stays with StreamLine, not with the critic, newsletter or rival that curated before.</li>
   </ol>
 
-  <p class="note">Stage states and outcomes are hypotheses; the research does not yet show how this persona would react to Spotlight. AI-generated content: requires human review before use.</p>
+  <p class="note">Guardrail across all stages: Power Users' sessions per week must not drop below the current 4.8&times;. Stage states and outcomes are still hypotheses, partly supported by Module 3 data (Spotlight-exposed Wanderers churn less) but not yet proven to last. AI-generated content: requires human review before use.</p>
 </main>
 </body>
 </html>

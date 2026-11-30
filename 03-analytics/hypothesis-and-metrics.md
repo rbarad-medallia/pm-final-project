@@ -18,12 +18,12 @@
 
 ## Pre-work · Hypothesis check
 
-- **Role (from M2):** A long-tenured, quality-first subscriber who treats cinema as a serious interest and judges a service by how good its picks are.
+- **Role (from M2):** A Wanderer or Casual Browser who opens StreamLine without a title in mind and wants to be guided to something worth watching. Power Users are protected as a guardrail, not targeted.
 - **Goal:** Find one great film worth tonight's viewing, quickly, without leaving StreamLine.
 - **Friction / moment of misery:** They open the app and face 15,000 titles with weak discovery tools, so they freeze (quantity over quality, decision paralysis) and leave the platform to decide what to watch.
 - **Current workaround (M2):** Google (for recommendations), their own personal watchlists, friends (asking what to watch), and competitor / curated rival services.
-- **Problem Hook (M1):** We must solve the loss of our most loyal, high-value subscribers to curated rivals, and the engagement plateau and rising churn that come with it, by addressing the pain of film lovers who can't find great cinema in a 15,000-title warehouse they see as mid-tier.
-- **Value Proposition (M1):** For quality-first film lovers who are tired of digging through a warehouse of mid-tier titles, we will give them Spotlight, a trusted, human-curated space of great cinema inside StreamLine, because engagement has plateaued, churn is rising among our most loyal viewers, and curated rivals are earning their trust every month we wait.
+- **Problem Hook (M1):** We must solve the engagement plateau and rising churn caused by Wanderers and Casual Browsers who freeze in a 15,000-title warehouse, can't find a film worth starting, and leave to decide elsewhere, including to curated rivals, while protecting the engagement of our most loyal Power Users.
+- **Value Proposition (M1):** For Wanderers and Casual Browsers who open StreamLine wanting a great film tonight but freeze in a 15,000-title warehouse, we will give them Spotlight, a trusted, human-curated space of great cinema inside StreamLine, because engagement has plateaued, churn is rising, and curated rivals are earning viewers' trust every month we wait.
 
 ## Reading the data snapshots
 
@@ -35,12 +35,12 @@
 
 - **Qualitative evidence (M2):** They open the app, face a 15,000-title catalog with weak discovery tools, and freeze. The research describes this as a catalog that "produces overload instead of satisfaction".
 - **Quantitative evidence (M3):** In Engagement & Funnel Health (last 90 days), about 50% of users drop out of the funnel between opening the app and finding a title worth watching.
-- **Persona:** The quality-first film lover.
-  - *Role:* A long-tenured, quality-first subscriber who treats cinema as a serious interest and judges a service by how good its picks are.
+- **Persona:** The Wanderer / Casual Browser.
+  - *Role:* A subscriber who opens StreamLine without a title in mind and wants to be guided to something worth watching.
   - *Goal:* Find one great film worth tonight's viewing, quickly, without leaving StreamLine.
   - *Friction:* Decision paralysis. With nothing signalling which films are worth their time, they can't choose and leave the platform to decide.
-- **Problem we are solving:** Quality-first film lovers freeze in decision paralysis when browsing StreamLine's 15,000-title catalog, because nothing tells them which films are worth watching, so they leave to decide elsewhere.
-- **Strategic outcome:** Quality-first film lovers will start and finish a film inside StreamLine by choosing from Spotlight's curated picks, instead of leaving to Google, ask friends or open a curated rival. That should lift engagement among them, reduce churn, and protect subscription revenue.
+- **Problem we are solving:** Wanderers and Casual Browsers freeze in decision paralysis when browsing StreamLine's 15,000-title catalog, because nothing tells them which films are worth watching, so they leave to decide elsewhere.
+- **Strategic outcome:** Wanderers and Casual Browsers will start and finish a film inside StreamLine by choosing from Spotlight's curated picks, instead of leaving to Google, ask friends or open a curated rival. That should lift engagement among them, reduce churn, and protect subscription revenue.
 
 ### Mapping to business metrics
 

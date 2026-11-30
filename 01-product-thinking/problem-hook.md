@@ -19,11 +19,11 @@ StreamLine is a global streaming platform with 15,000+ titles whose "more is bet
 
 ## 4. Problem hook
 
-> We must solve the loss of our most loyal, high-value subscribers to curated rivals, and the engagement plateau and rising churn that come with it, by addressing the pain of film lovers who can't find great cinema in a 15,000-title warehouse they see as mid-tier.
+> We must solve the engagement plateau and rising churn caused by Wanderers and Casual Browsers who freeze in a 15,000-title warehouse, can't find a film worth starting, and leave to decide elsewhere, including to curated rivals, while protecting the engagement of our most loyal Power Users.
 
 ## 5. Value proposition
 
-> For **quality-first film lovers who are tired of digging through a warehouse of mid-tier titles**, we will **give them Spotlight, a trusted, human-curated space of great cinema inside StreamLine**, because **engagement has plateaued, churn is rising among our most loyal viewers, and curated rivals are earning their trust every month we wait**.
+> For **Wanderers and Casual Browsers who open StreamLine wanting a great film tonight but freeze in a 15,000-title warehouse**, we will **give them Spotlight, a trusted, human-curated space of great cinema inside StreamLine**, because **engagement has plateaued, churn is rising, and curated rivals are earning viewers' trust every month we wait**.
 
 ## 6. Cold-read self-review
 
@@ -31,12 +31,14 @@ StreamLine is a global streaming platform with 15,000+ titles whose "more is bet
 |---|---|
 | Is the business risk high-stakes enough to justify a new initiative? | Yes. The risk is extremely high because it hits the core of the business. |
 | Is the moment of misery systemic, or just an edge case? | Systemic. It is not an edge case: the numbers decline overall, not for one specific segment. |
-| Does the value proposition actually remove the obstacle? | Partly. Spotlight targets the right pain, but it feels like a fairly generic feature, and there may be better options to evaluate. |
+| Does the value proposition actually remove the obstacle? | Partly. At first read Spotlight targeted the right pain but felt like a fairly generic feature. _Updated after Module 3:_ the data shows Spotlight-exposed Wanderers churn noticeably less than non-exposed ones, which supports the bet for that segment. It still has to prove the effect lasts, because the first-week retention lift fades by Month 3. |
 
-## 7. Finalized hypothesis _(complete in Module 3)_
+## 7. Finalized hypothesis _(completed in Module 3)_
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> Based on Spotlight-exposed Wanderers churning 22 points less than non-exposed Wanderers, I believe that removing decision paralysis with curated Spotlight picks for Wanderers and Casual Browsers will result in more of them finding and starting a film, and lower churn, as measured by a 10% relative increase in browse-to-play conversion (about 41% to 45%). I will protect Power User weekly sessions (4.8×) and will make a go/no-go decision after 8 weeks of exposure against a holdout group.
+
+_Source: `03-analytics/hypothesis-and-metrics.md`._
 
 ## Link to full artifact
 
-_[link to your Problem Hook Builder export]_
+No separate artifact. This file is the deliverable.

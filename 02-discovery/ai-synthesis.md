@@ -22,3 +22,8 @@
 - **Did the AI try to suggest features or a roadmap despite the constraints?:** No, AI only analyzed the data without suggesting any features or roadmap
 - **Logic leak / hallucination #1:** I did not find any logic leaks or hallucination
 - **Logic leak / hallucination #2:** I did not find any logic leaks or hallucination
+
+## Module 3 update: how the red flags carried forward
+
+- **Red flag #2 (quantity over quality) and #3 (decision paralysis):** Became the core of the Module 3 hypothesis. The funnel data backs them up: many visitors never select a title on the homepage, and about half of those who browse never reach a details page.
+- **Red flag #1 (cross-device sync):** Parked as a dependency, not part of the Spotlight bet. It may contribute to the declining mobile daily active users, so it should be handled on the engineering side and monitored alongside Spotlight.
