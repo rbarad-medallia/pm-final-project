@@ -11,10 +11,10 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
 | 1 | **Strategic Discovery Map** (groundwork) | M1 | ☐ | `01-product-thinking/strategic-map.md` |
-| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ☐ | `01-product-thinking/problem-hook.md` |
-| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☐ | `02-discovery/ai-synthesis.md` |
-| 2 | **Competitive Analysis & Journey Map** | M2 | ☐ | `02-discovery/competitive-and-journey.md` |
-| 3 | **Hypothesis & Success Metrics** | M3 | ☐ | `03-analytics/hypothesis-and-metrics.md` |
+| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ☑ | `01-product-thinking/problem-hook.md` |
+| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☑ | `02-discovery/ai-synthesis.md` |
+| 2 | **Competitive Analysis & Journey Map** | M2 | ☑ | `02-discovery/competitive-and-journey.md` |
+| 3 | **Hypothesis & Success Metrics** | M3 | ☑ | `03-analytics/hypothesis-and-metrics.md` |
 | 4 | **Roadmap, PRD & Prototype** | M4 | ☐ | `04-roadmap/roadmap-prd-prototype.md` |
 | 4 | **PRD & Prototype Sprint** | M4 | ☐ | `04-roadmap/prd-and-prototype.md` |
 | 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
@@ -24,7 +24,7 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 ## The project in one sentence
 
-_What is your product concept, who is it for, and what's the single bet you're making?_
+**StreamLine Spotlight** is a human-curated space of great cinema inside StreamLine, built for Wanderers and Casual Browsers who freeze in a 15,000-title catalog. The single bet: curated picks will remove decision paralysis, lifting browse-to-play conversion by 10% relative and reducing churn, while protecting Power Users' weekly sessions.
 
 ___
 

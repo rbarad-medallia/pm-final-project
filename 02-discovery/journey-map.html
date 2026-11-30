@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight: Future-State Journey Map</title>
+<style>
+  :root {
+    --bg: #ffffff; --text: #1f2937; --muted: #5b6472; --border: #d9dde3;
+    --teal-bg: #e1f5ee; --teal-fg: #085041; --teal-bd: #0f6e56;
+    --gray-bg: #f1efe8; --gray-fg: #444441; --gray-bd: #b4b2a9;
+    --purple-bg: #eeedfe; --purple-fg: #3c3489; --purple-bd: #7f77dd;
+    --coral-bg: #faece7; --coral-fg: #712b13; --coral-bd: #d85a30;
+    --amber-bg: #faeeda; --amber-fg: #633806; --amber-bd: #ba7517;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 4px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 32px 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  .persona { border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; font-size: 14px; margin-bottom: 24px; }
+  .persona p { margin: 4px 0; }
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stage { display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .stage:not(:last-child)::after { content: "\2192"; position: absolute; right: -16px; top: 18px; color: var(--muted); font-size: 18px; }
+  .name { background: var(--teal-bg); border: 1px solid var(--teal-bd); color: var(--teal-fg); border-radius: 8px; padding: 10px 12px; }
+  .name b { display: block; font-size: 15px; font-weight: 600; }
+  .name span { font-size: 12px; }
+  .cell { border: 1px solid; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+  .cell b { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .action { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+  .state { background: var(--purple-bg); border-color: var(--purple-bd); color: var(--purple-fg); }
+  .pain { background: var(--coral-bg); border-color: var(--coral-bd); color: var(--coral-fg); }
+  .metric { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+  ol.stages { padding-left: 20px; }
+  ol.stages > li { margin-bottom: 16px; }
+  ol.stages strong, .adv strong { font-weight: 600; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .note { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  @media (max-width: 800px) {
+    .timeline { grid-template-columns: 1fr; }
+    .stage:not(:last-child)::after { content: "\2193"; right: auto; left: 12px; top: auto; bottom: -22px; }
+  }
+  @media print { body { padding: 12px; } h2 { margin-top: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Spotlight future-state journey map</h1>
+  <p class="sub">StreamLine Spotlight: a trusted, human-curated space of great cinema inside StreamLine.</p>
+
+  <div class="persona">
+    <p><strong>Persona:</strong> A Wanderer or Casual Browser who opens StreamLine without a title in mind and wants the service to behave like a knowledgeable curator.</p>
+    <p><strong>Goal:</strong> Find one great film worth tonight's viewing, without wading through the whole catalog or leaving StreamLine.</p>
+    <p><strong>Friction:</strong> Decision paralysis in a 15,000-title catalog, made worse when the "Because you watched" row serves three more action sequels after one action film. "I'm not a genre, I'm a person. I miss when a human curator would surface a hidden gem."</p>
+    <p><strong>Protected segment:</strong> Power Users, who already know what they want, must not lose weekly sessions because of Spotlight.</p>
+  </div>
+
+  <div class="timeline" role="list" aria-label="Four-stage future-state journey">
+    <div class="stage" role="listitem">
+      <div class="name"><b>1. Enter Spotlight</b><span>Arrive</span></div>
+      <div class="cell action"><b>User action</b>Taps Spotlight tab from the mobile or TV home screen</div>
+      <div class="cell state"><b>Internal state</b>Weary, skeptical, hopeful</div>
+      <div class="cell pain"><b>Pain addressed</b>Warehouse overload</div>
+      <div class="cell metric"><b>Metric to watch</b>Homepage drop-off (funnel)</div>
+    </div>
+    <div class="stage" role="listitem">
+      <div class="name"><b>2. Discover a gem</b><span>Choose</span></div>
+      <div class="cell action"><b>User action</b>Reads curator note, picks one film</div>
+      <div class="cell state"><b>Internal state</b>Curious, feels understood</div>
+      <div class="cell pain"><b>Pain addressed</b>Same-genre sequel loop</div>
+      <div class="cell metric"><b>Metric to watch</b>Browse-to-play conversion (leading)</div>
+    </div>
+    <div class="stage" role="listitem">
+      <div class="name"><b>3. Watch and trust</b><span>Validate</span></div>
+      <div class="cell action"><b>User action</b>Watches the pick to the end</div>
+      <div class="cell state"><b>Internal state</b>Delighted, validated</div>
+      <div class="cell pain"><b>Pain addressed</b>Distrust of the algorithm</div>
+      <div class="cell metric"><b>Metric to watch</b>Start-playing and 30+ minute watch rate (funnel)</div>
+    </div>
+    <div class="stage" role="listitem">
+      <div class="name"><b>4. Return and reinforce</b><span>Habit</span></div>
+      <div class="cell action"><b>User action</b>Returns for weekly picks, shares one</div>
+      <div class="cell state"><b>Internal state</b>Loyal, proud advocate</div>
+      <div class="cell pain"><b>Pain addressed</b>Churn to curated rivals; the lift fading after week 1</div>
+      <div class="cell metric"><b>Metric to watch</b>Month 3 retention (north-star)</div>
+    </div>
+  </div>
+
+  <h2>Stage detail (Action &rarr; Benefit)</h2>
+  <ol class="stages">
+    <li><strong>Enter Spotlight</strong>
+      <ul>
+        <li><strong>User Action:</strong> Opens the Spotlight tab &rarr; skips the 15,000-title scroll.</li>
+        <li><strong>Internal State:</strong> Weary and skeptical &rarr; relief at a small, trusted space.</li>
+        <li><strong>Pain Point Addressed:</strong> Warehouse overload &rarr; one curated shelf replaces endless rows.</li>
+      </ul>
+    </li>
+    <li><strong>Discover a Gem</strong>
+      <ul>
+        <li><strong>User Action:</strong> Reads a curator's note and picks one film &rarr; finds a fit without exact-title search.</li>
+        <li><strong>Internal State:</strong> Curious and understood &rarr; believes a person with taste chose this.</li>
+        <li><strong>Pain Point Addressed:</strong> Same-genre sequels (BUG-1091) &rarr; human-picked variety replaces franchise repetition.</li>
+      </ul>
+    </li>
+    <li><strong>Watch and Trust</strong>
+      <ul>
+        <li><strong>User Action:</strong> Watches the pick to the end &rarr; confirms the curator's judgment.</li>
+        <li><strong>Internal State:</strong> Delighted and validated &rarr; trust in StreamLine's taste is rebuilt.</li>
+        <li><strong>Pain Point Addressed:</strong> Algorithm distrust &rarr; a named curator replaces engagement-driven scrolling.</li>
+      </ul>
+    </li>
+    <li><strong>Return and Reinforce</strong>
+      <ul>
+        <li><strong>User Action:</strong> Returns for weekly picks and shares one &rarr; the habit forms inside StreamLine. This is the answer to the novelty fade: Module 3 showed the first-week retention lift does not last to Month 3.</li>
+        <li><strong>Internal State:</strong> Loyal advocate &rarr; StreamLine becomes the trusted source, not rivals.</li>
+        <li><strong>Pain Point Addressed:</strong> Churn to curated rivals &rarr; in-app curation replaces Tom's emailed picks elsewhere.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>3 competitive advantages over the manual workaround</h2>
+  <ol class="adv">
+    <li><strong>No off-platform research.</strong> Curation lives inside StreamLine, so the user no longer hunts for recommendations elsewhere.</li>
+    <li><strong>No exact-title search or availability check.</strong> Every Spotlight pick is playable, avoiding the search failures in BUG-1080.</li>
+    <li><strong>Trust stays in-house.</strong> Trust stays with StreamLine, not with the critic, newsletter or rival that curated before.</li>
+  </ol>
+
+  <p class="note">Guardrail across all stages: Power Users' sessions per week must not drop below the current 4.8&times;. Stage states and outcomes are still hypotheses, partly supported by Module 3 data (Spotlight-exposed Wanderers churn less) but not yet proven to last. AI-generated content: requires human review before use.</p>
+</main>
+</body>
+</html>
