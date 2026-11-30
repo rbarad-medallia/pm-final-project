@@ -120,9 +120,9 @@ _____
 **User stories**
 
 1. **As a** Wanderer who opens StreamLine with no title in mind, **I want** a short hand-picked rail on the first screen, **so that** I can choose without scanning 15,000 titles.
-   - *Acceptance criteria:* The rail heading and at least the first 2 cards are visible on a 375×812 screen without scrolling. The rail holds 8 to 12 titles, in the same order for every exposed viewer.
+   - *Acceptance criteria:* The rail heading and at least the first 2 cards are visible on a 375×812 screen without scrolling, with the 3rd card half visible so it is clear the rail scrolls. The rail holds 8 to 12 titles, in the same order for every exposed viewer.
 2. **As a** Casual Browser, **I want** to recognise each pick at a glance, **so that** I can decide in seconds and not leave to ask Google or a friend.
-   - *Acceptance criteria:* Every card shows a poster and a title. Tapping a card opens its title view in 1 tap. No unplayable title is ever shown.
+   - *Acceptance criteria:* Every card shows a poster and a title. All cards are exactly the same size, and year, runtime and genre follow one format on every card. Tapping a card opens its title view in 1 tap. No unplayable title is ever shown.
 3. **As a** Wanderer who has picked a film, **I want** to press Play straight from the title view, **so that** I start watching without leaving StreamLine.
    - *Acceptance criteria:* Play is visible without scrolling. Pressing it shows the "Now playing" confirmation. From the rail to playing takes at most 2 taps.
 
@@ -130,21 +130,22 @@ _____
 
 | # | Screen | UI elements |
 |---|---|---|
-| 1 | **Entry point:** Home with the Spotlight rail | App bar (logo, Home tab) · "Spotlight" rail heading · subtitle "Hand-picked by our editors this week" (Should) · 8 to 12 horizontally scrolling cards, each with a poster, title, and year · runtime · genre line (Should) · static context rows above and below the rail: Continue Watching (Should) and Trending now (not built, placeholder) |
-| 2 | **Feature core:** Title view | Back button · large poster · title · year · runtime · genre line (Should) · Play button |
+| 1 | **Entry point:** Home with the Spotlight rail | App bar (logo, Home tab) · "Spotlight" rail heading · subtitle "Hand-picked by our editors this week" (Should) · 8 to 12 horizontally scrolling cards of identical size, sized so 2 show in full and the 3rd is half visible (no scrollbar), each with a poster, a title (up to 2 lines) and a two-line metadata block (Should): line 1 `YYYY · Xh YYm`, line 2 the genre · static context rows above and below the rail: Continue Watching (Should) and Trending now (not built, placeholder) |
+| 2 | **Feature core:** Title view | Back button · large poster · title · one metadata line in the same format, `YYYY · Xh YYm · Genre` (Should) · Play button |
 | 3 | **Success:** "Now playing" confirmation | "Now playing" message · poster and title · progress bar stub · "Back to home" button |
 
 **Functional requirements** (from the Must Haves)
 
 | # | Rule | Measure |
 |---|---|---|
-| FR1 | The rail is on the first screen of Home (M1) | Heading and 2 full cards visible at 375×812 with no scroll |
+| FR1 | The rail is on the first screen of Home (M1) | Heading and 2 full cards visible at 375×812 with no scroll, and the 3rd card about half visible as the cue that the rail scrolls. No horizontal scrollbar is shown. |
 | FR2 | The rail is a fixed, editor-picked set (M2) | 8 to 12 titles, identical order for every exposed viewer, zero per-viewer inputs |
 | FR3 | Each card shows poster and title (M3) | 100% of cards; title shown in up to 2 lines |
 | FR4 | A card opens the title view (M4) | 1 tap; Play visible without scrolling |
 | FR5 | Play starts the film from the title view (M4) | Rail to playing in at most 2 taps |
 | FR6 | Only playable titles are rendered (M5) | 0 cards for titles flagged unavailable; the rail re-renders from the rest |
 | FR7 | Cards and buttons are easy to hit and read | Touch targets at least 44×44 px; text contrast at least 4.5:1 in light and dark |
+| FR8 | Cards are uniform: one size and one metadata format (M3) | 100% of cards have identical width and height, whatever the title or genre length. Metadata is always line 1 `YYYY · Xh YYm` (runtime as hours and 2-digit minutes, for example `2h 04m`) and line 2 the genre, each on a single line that never wraps. Text that doesn't fit is cut with an ellipsis. |
 
 **Smart behaviors**
 
@@ -168,7 +169,8 @@ _____
 **Edge cases**
 - A title goes offline after the editors publish: removed at render time. If fewer than 6 remain, the rail is hidden.
 - A poster fails to load: show a plain tile with the title, so the card still works.
-- A very long title: wrap to 2 lines and cut off the rest, never break the card layout.
+- A very long title or genre (for example "The Cartographer's Daughter" or "Documentary"): the title wraps to 2 lines and is cut with an ellipsis after that, the genre stays on one line, and the card keeps the same size as every other card. A short one-line title leaves its 2-line space empty, so tiles still line up.
+- Missing or odd metadata (no genre, runtime under 1 hour): use the same format (`0h 58m`) or leave the line blank, but never reflow the card.
 - The viewer presses Play twice: one confirmation, not two.
 - Power Users: the rail must not push Continue Watching off the first screen (Should), because their 4.8× sessions are the guardrail.
 - **Safety / hallucination guard:** No AI-written text appears on any card. Every title, year, runtime and genre comes from editor-entered data, and the prototype uses clearly fictional titles. If AI-drafted reasons are added later (A2a), they stay hidden until an editor approves them.

@@ -38,11 +38,16 @@
   .row h2 { font-size: 15px; margin: 0 0 8px; }
   .row.spot h2 { color: var(--accent); font-size: 17px; }
   .row .note { margin: -4px 0 8px; font-size: 12px; color: var(--muted); }
-  .scroller { display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 10px 0; scroll-snap-type: x proximity; }
-  .card { flex: 0 0 108px; background: none; border: 0; padding: 0; text-align: left; scroll-snap-align: start; min-height: 44px; }
-  .poster { width: 108px; height: 156px; border-radius: 8px; border: 1px solid var(--line); }
-  .card .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-size: 12px; font-weight: 700; }
-  .card .m { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+  /* No scrollbar: tiles are sized so exactly 2.5 fit, and the half-visible third tile signals "scroll for more" */
+  .scroller { display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 10px 0; scroll-snap-type: x proximity;
+              scrollbar-width: none; -ms-overflow-style: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  /* Every tile is exactly the same size, whatever the title or metadata length */
+  .card { display: block; flex: 0 0 129px; width: 129px; height: 260px; background: none; border: 0; padding: 0; text-align: left; scroll-snap-align: start; }
+  .poster { width: 129px; height: 188px; border-radius: 8px; border: 1px solid var(--line); }
+  .card .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 34px; line-height: 17px; margin-top: 6px; font-size: 12px; font-weight: 700; }
+  /* Metadata is always two single lines: "YYYY · Xh YYm" then genre. Never wraps. */
+  .card .m { display: block; height: 16px; line-height: 16px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ctx .card { cursor: default; }
   .spot .card:hover .poster { border-color: var(--accent); }
 
@@ -134,20 +139,24 @@
 <script>
 (function () {
   var MIN_TITLES = 6;
+  // Spotlight data: year, runtime in minutes, genre. Display format is generated, never hand-typed.
   var SPOT = [
-    { id: "s1", title: "The Quiet Harbor", meta: "2019 · 1h 48m · Drama" },
-    { id: "s2", title: "Paper Lanterns", meta: "2021 · 1h 36m · Romance" },
-    { id: "s3", title: "Salt and Static", meta: "2017 · 2h 04m · Thriller" },
-    { id: "s4", title: "A Map of Small Rooms", meta: "2022 · 1h 29m · Drama" },
-    { id: "s5", title: "Last Train to Marlow", meta: "2015 · 1h 55m · Mystery" },
-    { id: "s6", title: "The Cartographer’s Daughter", meta: "2020 · 2h 12m · Adventure" },
-    { id: "s7", title: "Velvet Season", meta: "2018 · 1h 41m · Comedy" },
-    { id: "s8", title: "Where the River Bends", meta: "2016 · 1h 33m · Documentary" },
-    { id: "s9", title: "Ninth Floor", meta: "2023 · 1h 52m · Sci-fi" },
-    { id: "s10", title: "Lemon Hour", meta: "2014 · 1h 27m · Comedy" }
+    { id: "s1", title: "The Quiet Harbor", year: 2019, mins: 108, genre: "Drama" },
+    { id: "s2", title: "Paper Lanterns", year: 2021, mins: 96, genre: "Romance" },
+    { id: "s3", title: "Salt and Static", year: 2017, mins: 124, genre: "Thriller" },
+    { id: "s4", title: "A Map of Small Rooms", year: 2022, mins: 89, genre: "Drama" },
+    { id: "s5", title: "Last Train to Marlow", year: 2015, mins: 115, genre: "Mystery" },
+    { id: "s6", title: "The Cartographer’s Daughter", year: 2020, mins: 132, genre: "Adventure" },
+    { id: "s7", title: "Velvet Season", year: 2018, mins: 101, genre: "Comedy" },
+    { id: "s8", title: "Where the River Bends", year: 2016, mins: 93, genre: "Documentary" },
+    { id: "s9", title: "Ninth Floor", year: 2023, mins: 112, genre: "Sci-fi" },
+    { id: "s10", title: "Lemon Hour", year: 2014, mins: 87, genre: "Comedy" }
   ];
-  var CW = [ { title: "Northern Lines", meta: "S2 E4 · 62% watched" }, { title: "Harbor Nights", meta: "S1 E7 · 20% watched" }, { title: "Glass Orchard", meta: "S3 E1 · 85% watched" } ];
-  var TREND = [ { title: "Kingdom of Ash", meta: "Trending #1" }, { title: "Hotel Meridian", meta: "Trending #2" }, { title: "Fast Lane 9", meta: "Trending #3" }, { title: "Moonlit Heist", meta: "Trending #4" } ];
+  function fmtRuntime(m) { return Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m"; }
+  // Line 1 = "YYYY · Xh YYm", line 2 = genre
+  SPOT.forEach(function (s) { s.l1 = s.year + " · " + fmtRuntime(s.mins); s.l2 = s.genre; });
+  var CW = [ { title: "Northern Lines", l1: "S2 E4", l2: "62% watched" }, { title: "Harbor Nights", l1: "S1 E7", l2: "20% watched" }, { title: "Glass Orchard", l1: "S3 E1", l2: "85% watched" } ];
+  var TREND = [ { title: "Kingdom of Ash", l1: "Trending #1", l2: "Fantasy" }, { title: "Hotel Meridian", l1: "Trending #2", l2: "Drama" }, { title: "Fast Lane 9", l1: "Trending #3", l2: "Action" }, { title: "Moonlit Heist", l1: "Trending #4", l2: "Thriller" } ];
   var OFFLINE = { normal: [], three: ["s3", "s5", "s8"], seven: ["s1", "s2", "s3", "s5", "s6", "s8", "s10"] };
   var HUES = [210, 28, 150, 330, 260, 50, 190, 0, 100, 300];
 
@@ -164,8 +173,9 @@
     el.className = "card";
     var p = document.createElement("div"); p.className = "poster"; p.style.background = bg(hue); p.setAttribute("aria-hidden", "true");
     var t = document.createElement("span"); t.className = "t"; t.textContent = item.title;
-    var m = document.createElement("span"); m.className = "m"; m.textContent = item.meta;
-    el.appendChild(p); el.appendChild(t); el.appendChild(m);
+    var m1 = document.createElement("span"); m1.className = "m"; m1.textContent = item.l1;
+    var m2 = document.createElement("span"); m2.className = "m"; m2.textContent = item.l2;
+    el.appendChild(p); el.appendChild(t); el.appendChild(m1); el.appendChild(m2);
     if (clickable) el.addEventListener("click", function () { go("title", item); });
     return el;
   }
@@ -194,13 +204,13 @@
     if (view === "title") {
       state.playing = false;
       $("t-title").textContent = state.selected.title;
-      $("t-meta").textContent = state.selected.meta;
+      $("t-meta").textContent = state.selected.l1 + " · " + state.selected.l2;
       $("big").style.background = bg(hueOf(state.selected.id));
       $("play").disabled = false;
     }
     if (view === "play") {
       $("p-title").textContent = state.selected.title;
-      $("p-meta").textContent = state.selected.meta;
+      $("p-meta").textContent = state.selected.l1 + " · " + state.selected.l2;
       $("mini").style.background = bg(hueOf(state.selected.id));
     }
     ["home", "title", "play"].forEach(function (v) { $("s-" + v).hidden = (v !== view); });
