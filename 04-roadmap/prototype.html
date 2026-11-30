@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight Rail: High-Fidelity Prototype</title>
+<style>
+  :root {
+    --page-bg: #eceef2; --page-text: #1b1f24; --page-muted: #4a5260; --page-border: #b9c0cb; --page-surface: #ffffff;
+    --bg: #f5f6f8; --surface: #ffffff; --text: #1b1f24; --muted: #4a5260; --line: #b9c0cb;
+    --accent: #0b5cad; --on-accent: #ffffff; --focus: #0b5cad;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #07090c; --page-text: #e8ecf1; --page-muted: #b0b9c6; --page-border: #465061; --page-surface: #181d24;
+    --bg: #0f1318; --surface: #1b212a; --text: #f1f4f8; --muted: #b4bdca; --line: #465061;
+    --accent: #8cc2ff; --on-accent: #0f1318; --focus: #8cc2ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 40px; background: var(--page-bg); color: var(--page-text);
+         font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.45; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .top { max-width: 940px; margin: 0 auto 16px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { margin: 0; font-size: 13px; color: var(--page-muted); max-width: 640px; }
+  #theme { background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 8px; padding: 10px 14px; min-height: 44px; font-size: 14px; }
+  .stage { max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: 375px 1fr; gap: 28px; align-items: start; }
+
+  .phone { width: 375px; height: 760px; background: var(--bg); color: var(--text); border: 8px solid var(--line); border-radius: 30px;
+           position: relative; overflow: hidden; }
+  .screen { position: absolute; inset: 0; overflow-y: auto; }
+  .screen[hidden] { display: none; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
+         background: var(--bg); border-bottom: 1px solid var(--line); min-height: 52px; }
+  .logo { font-weight: 800; letter-spacing: .6px; }
+  .tab { font-size: 13px; color: var(--muted); }
+  .row { padding: 14px 0 6px 16px; }
+  .row h2 { font-size: 15px; margin: 0 0 8px; }
+  .row.spot h2 { color: var(--accent); font-size: 17px; }
+  .row .note { margin: -4px 0 8px; font-size: 12px; color: var(--muted); }
+  .scroller { display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 10px 0; scroll-snap-type: x proximity; }
+  .card { flex: 0 0 108px; background: none; border: 0; padding: 0; text-align: left; scroll-snap-align: start; min-height: 44px; }
+  .poster { width: 108px; height: 156px; border-radius: 8px; border: 1px solid var(--line); }
+  .card .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-size: 12px; font-weight: 700; }
+  .card .m { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+  .ctx .card { cursor: default; }
+  .spot .card:hover .poster { border-color: var(--accent); }
+
+  .detail { padding: 16px; }
+  .back { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-height: 44px; font-size: 14px; }
+  .big { width: 100%; height: 330px; border-radius: 12px; border: 1px solid var(--line); margin: 14px 0 12px; }
+  .detail h2 { font-size: 22px; margin: 0 0 4px; }
+  .detail .m { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .primary { width: 100%; min-height: 48px; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 10px; font-weight: 800; font-size: 16px; }
+  .primary:disabled { opacity: 1; cursor: default; }
+  .now { text-align: center; padding: 28px 20px; }
+  .now .tag { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 800; border-radius: 999px; padding: 4px 14px; font-size: 13px; }
+  .now .mini { width: 150px; height: 216px; border-radius: 10px; border: 1px solid var(--line); margin: 18px auto 12px; }
+  .now h2 { font-size: 20px; margin: 0 0 4px; }
+  .now p { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .progress { height: 6px; background: var(--line); border-radius: 3px; margin: 0 0 22px; }
+  .progress i { display: block; width: 4%; height: 6px; background: var(--accent); border-radius: 3px; }
+
+  .side .box { background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .side h2 { font-size: 15px; margin: 0 0 8px; }
+  .side p, .side li { font-size: 13px; margin: 0 0 6px; }
+  .side label { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; padding: 6px 0; min-height: 44px; }
+  .side small { display: block; color: var(--page-muted); font-size: 12px; }
+  #status { font-weight: 700; }
+  @media (max-width: 860px) { .stage { grid-template-columns: 1fr; } .phone { margin: 0 auto; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Spotlight Curated Rail (A1): high-fidelity prototype</h1>
+    <p class="sub">A Wanderer opens Home, sees a short hand-picked rail on the first screen, taps a film and presses Play: 2 taps from the rail to playing. All titles are fictional. State is kept in memory only.</p>
+  </div>
+  <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme: light</button>
+</div>
+
+<div class="stage">
+  <div class="phone" aria-label="StreamLine app prototype">
+    <!-- Screen 1: entry point -->
+    <div class="screen" id="s-home">
+      <div class="bar"><span class="logo">STREAMLINE</span><span class="tab">Home</span></div>
+      <div class="row ctx"><h2>Continue Watching</h2><div class="scroller" id="cw"></div></div>
+      <div class="row spot" id="spot-row"><h2>Spotlight</h2><p class="note">Hand-picked by our editors this week</p><div class="scroller" id="spot"></div></div>
+      <div class="row ctx"><h2>Trending now</h2><div class="scroller" id="trend"></div></div>
+    </div>
+
+    <!-- Screen 2: title view -->
+    <div class="screen" id="s-title" hidden>
+      <div class="bar"><button class="back" id="back" type="button">&larr; Back</button><span class="tab">Spotlight</span></div>
+      <div class="detail">
+        <div class="big" id="big" aria-hidden="true"></div>
+        <h2 id="t-title"></h2>
+        <p class="m" id="t-meta"></p>
+        <button class="primary" id="play" type="button">&#9654; Play</button>
+      </div>
+    </div>
+
+    <!-- Screen 3: confirmation -->
+    <div class="screen" id="s-play" hidden>
+      <div class="bar"><span class="logo">STREAMLINE</span><span class="tab">Playing</span></div>
+      <div class="now">
+        <span class="tag">Now playing</span>
+        <div class="mini" id="mini" aria-hidden="true"></div>
+        <h2 id="p-title"></h2>
+        <p id="p-meta"></p>
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <button class="primary" id="home" type="button">Back to home</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="box">
+      <h2>What this shows</h2>
+      <p>Decision paralysis solved in 2 taps: the rail replaces the 15,000-title scroll with 10 hand-picked films, and every card is playable.</p>
+      <p id="status" aria-live="polite"></p>
+    </div>
+    <div class="box">
+      <h2>Demo state: title availability</h2>
+      <div role="radiogroup" aria-label="Title availability">
+        <label><input type="radio" name="avail" value="normal" checked><span>All 10 titles playable<small>Normal</small></span></label>
+        <label><input type="radio" name="avail" value="three"><span>3 titles went offline<small>They are dropped at render time, 7 remain</small></span></label>
+        <label><input type="radio" name="avail" value="seven"><span>7 titles went offline<small>Only 3 playable, so the rail is hidden (minimum is 6)</small></span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var MIN_TITLES = 6;
+  var SPOT = [
+    { id: "s1", title: "The Quiet Harbor", meta: "2019 · 1h 48m · Drama" },
+    { id: "s2", title: "Paper Lanterns", meta: "2021 · 1h 36m · Romance" },
+    { id: "s3", title: "Salt and Static", meta: "2017 · 2h 04m · Thriller" },
+    { id: "s4", title: "A Map of Small Rooms", meta: "2022 · 1h 29m · Drama" },
+    { id: "s5", title: "Last Train to Marlow", meta: "2015 · 1h 55m · Mystery" },
+    { id: "s6", title: "The Cartographer’s Daughter", meta: "2020 · 2h 12m · Adventure" },
+    { id: "s7", title: "Velvet Season", meta: "2018 · 1h 41m · Comedy" },
+    { id: "s8", title: "Where the River Bends", meta: "2016 · 1h 33m · Documentary" },
+    { id: "s9", title: "Ninth Floor", meta: "2023 · 1h 52m · Sci-fi" },
+    { id: "s10", title: "Lemon Hour", meta: "2014 · 1h 27m · Comedy" }
+  ];
+  var CW = [ { title: "Northern Lines", meta: "S2 E4 · 62% watched" }, { title: "Harbor Nights", meta: "S1 E7 · 20% watched" }, { title: "Glass Orchard", meta: "S3 E1 · 85% watched" } ];
+  var TREND = [ { title: "Kingdom of Ash", meta: "Trending #1" }, { title: "Hotel Meridian", meta: "Trending #2" }, { title: "Fast Lane 9", meta: "Trending #3" }, { title: "Moonlit Heist", meta: "Trending #4" } ];
+  var OFFLINE = { normal: [], three: ["s3", "s5", "s8"], seven: ["s1", "s2", "s3", "s5", "s6", "s8", "s10"] };
+  var HUES = [210, 28, 150, 330, 260, 50, 190, 0, 100, 300];
+
+  // in-memory state (the vanilla equivalent of useState)
+  var state = { view: "home", selected: null, avail: "normal", playing: false };
+
+  function $(id) { return document.getElementById(id); }
+  function bg(hue) { return "linear-gradient(160deg, hsl(" + hue + ",55%,40%), hsl(" + ((hue + 40) % 360) + ",50%,20%))"; }
+  function hueOf(id) { var n = parseInt(String(id).replace(/\D/g, ""), 10) || 0; return HUES[n % HUES.length]; }
+
+  function card(item, clickable, hue) {
+    var el = document.createElement(clickable ? "button" : "div");
+    if (clickable) el.type = "button";
+    el.className = "card";
+    var p = document.createElement("div"); p.className = "poster"; p.style.background = bg(hue); p.setAttribute("aria-hidden", "true");
+    var t = document.createElement("span"); t.className = "t"; t.textContent = item.title;
+    var m = document.createElement("span"); m.className = "m"; m.textContent = item.meta;
+    el.appendChild(p); el.appendChild(t); el.appendChild(m);
+    if (clickable) el.addEventListener("click", function () { go("title", item); });
+    return el;
+  }
+  function fillStatic(id, items) {
+    var el = $(id); el.textContent = "";
+    items.forEach(function (it, i) { el.appendChild(card(it, false, HUES[(i + 3) % HUES.length])); });
+  }
+
+  function renderRail() {
+    var gone = OFFLINE[state.avail];
+    var playable = SPOT.filter(function (s) { return gone.indexOf(s.id) === -1; });
+    var show = playable.length >= MIN_TITLES;
+    $("spot-row").hidden = !show;
+    var rail = $("spot"); rail.textContent = "";
+    if (show) playable.forEach(function (s) { rail.appendChild(card(s, true, hueOf(s.id))); });
+    $("status").textContent = show
+      ? "Rail live: " + playable.length + " playable titles" + (gone.length ? " (" + gone.length + " offline titles dropped)." : ".")
+      : "Rail hidden: only " + playable.length + " playable titles, below the minimum of " + MIN_TITLES + ".";
+  }
+
+  var scrollTops = { home: 0 };
+  function go(view, item) {
+    if (state.view === "home") scrollTops.home = $("s-home").scrollTop;
+    state.view = view;
+    if (item) state.selected = item;
+    if (view === "title") {
+      state.playing = false;
+      $("t-title").textContent = state.selected.title;
+      $("t-meta").textContent = state.selected.meta;
+      $("big").style.background = bg(hueOf(state.selected.id));
+      $("play").disabled = false;
+    }
+    if (view === "play") {
+      $("p-title").textContent = state.selected.title;
+      $("p-meta").textContent = state.selected.meta;
+      $("mini").style.background = bg(hueOf(state.selected.id));
+    }
+    ["home", "title", "play"].forEach(function (v) { $("s-" + v).hidden = (v !== view); });
+    if (view === "home") $("s-home").scrollTop = scrollTops.home;
+    var focusEl = view === "title" ? $("play") : view === "play" ? $("home") : null;
+    if (focusEl) focusEl.focus();
+  }
+
+  $("back").addEventListener("click", function () { go("home"); });
+  $("home").addEventListener("click", function () { go("home"); });
+  $("play").addEventListener("click", function () {
+    if (state.playing) return;           // pressing Play twice shows one confirmation
+    state.playing = true;
+    $("play").disabled = true;
+    go("play");
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="avail"]'), function (r) {
+    r.addEventListener("change", function () { state.avail = r.value; renderRail(); go("home"); });
+  });
+
+  var root = document.documentElement, toggle = $("theme");
+  function setTheme(t) { root.setAttribute("data-theme", t); toggle.textContent = "Theme: " + t; }
+  setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  toggle.addEventListener("click", function () { setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
+
+  fillStatic("cw", CW);
+  fillStatic("trend", TREND);
+  renderRail();
+})();
+</script>
+</body>
+</html>

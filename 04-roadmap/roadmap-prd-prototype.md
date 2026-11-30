@@ -98,7 +98,92 @@ _____
 
 ## PRD snippets
 
-_The key elements of your simplified PRD._
+**Title:** Spotlight Curated Rail (A1) · **Author:** Me · **Status:** Draft · **Target:** High-Fidelity Prototype
+
+### 1. The big picture
+
+**Vision.** Replace the 15,000-title scroll with one small, hand-picked set, so every Wanderer who opens StreamLine can choose a film worth their evening in seconds, without leaving the platform.
+
+**Press release.**
+
+> **StreamLine launches Spotlight, a hand-picked rail that ends the "what do I watch?" scroll.**
+> StreamLine today introduced the Spotlight rail, a short set of great films chosen by editors and placed on the first screen of the homepage. For viewers who open the app with no title in mind, a 15,000-title catalog with weak discovery tools has meant overload instead of satisfaction: almost 30% of visitors leave the homepage without selecting a title, and only 48% of those who browse reach a title page.
+>
+> Spotlight swaps the scroll for a small trusted set. A Wanderer sees 8 to 12 picks, recognises one at a glance, and starts watching within two taps, instead of leaving for Google, a friend's text or a curated rival. The goal is to lift browse-to-play from about 41% to 45%, while Power Users keep their 4.8× weekly sessions.
+
+**Success metrics.**
+- **Primary:** Browse-to-play conversion for Wanderers and Casual Browsers, +10% relative (about 41% to 45%), with a go / pivot / kill call after 8 weeks of exposure against a holdout group.
+- **Guardrail:** Power Users' sessions per week must not drop below the current 4.8×.
+
+### 2. The details
+
+**User stories**
+
+1. **As a** Wanderer who opens StreamLine with no title in mind, **I want** a short hand-picked rail on the first screen, **so that** I can choose without scanning 15,000 titles.
+   - *Acceptance criteria:* The rail heading and at least the first 2 cards are visible on a 375×812 screen without scrolling. The rail holds 8 to 12 titles, in the same order for every exposed viewer.
+2. **As a** Casual Browser, **I want** to recognise each pick at a glance, **so that** I can decide in seconds and not leave to ask Google or a friend.
+   - *Acceptance criteria:* Every card shows a poster and a title. Tapping a card opens its title view in 1 tap. No unplayable title is ever shown.
+3. **As a** Wanderer who has picked a film, **I want** to press Play straight from the title view, **so that** I start watching without leaving StreamLine.
+   - *Acceptance criteria:* Play is visible without scrolling. Pressing it shows the "Now playing" confirmation. From the rail to playing takes at most 2 taps.
+
+**Screens to build (exactly 3)**
+
+| # | Screen | UI elements |
+|---|---|---|
+| 1 | **Entry point:** Home with the Spotlight rail | App bar (logo, Home tab) · "Spotlight" rail heading · subtitle "Hand-picked by our editors this week" (Should) · 8 to 12 horizontally scrolling cards, each with a poster, title, and year · runtime · genre line (Should) · static context rows above and below the rail: Continue Watching (Should) and Trending now (not built, placeholder) |
+| 2 | **Feature core:** Title view | Back button · large poster · title · year · runtime · genre line (Should) · Play button |
+| 3 | **Success:** "Now playing" confirmation | "Now playing" message · poster and title · progress bar stub · "Back to home" button |
+
+**Functional requirements** (from the Must Haves)
+
+| # | Rule | Measure |
+|---|---|---|
+| FR1 | The rail is on the first screen of Home (M1) | Heading and 2 full cards visible at 375×812 with no scroll |
+| FR2 | The rail is a fixed, editor-picked set (M2) | 8 to 12 titles, identical order for every exposed viewer, zero per-viewer inputs |
+| FR3 | Each card shows poster and title (M3) | 100% of cards; title shown in up to 2 lines |
+| FR4 | A card opens the title view (M4) | 1 tap; Play visible without scrolling |
+| FR5 | Play starts the film from the title view (M4) | Rail to playing in at most 2 taps |
+| FR6 | Only playable titles are rendered (M5) | 0 cards for titles flagged unavailable; the rail re-renders from the rest |
+| FR7 | Cards and buttons are easy to hit and read | Touch targets at least 44×44 px; text contrast at least 4.5:1 in light and dark |
+
+**Smart behaviors**
+
+| Situation | Outcome |
+|---|---|
+| Exposed viewer opens Home | The rail shows in the first screen with every playable title |
+| Viewer taps a card | The title view opens in 1 tap |
+| Viewer taps Back from the title view | Returns to Home with the rail still scrolled where they left it |
+| Viewer presses Play | The "Now playing" confirmation shows the chosen title |
+| A title is unplayable at render time | It is dropped and the remaining titles show, with no dead card |
+| Fewer than 6 playable titles remain (Should) | The whole rail is hidden and Home shows its normal rows |
+| Viewer is in the holdout (Should) | No rail is shown, so browse-to-play can be compared |
+| Viewer taps "Back to home" on the confirmation | Returns to Home |
+
+**Technical constraints (what not to build).** No external APIs: titles are hard-coded fictional data. No login or accounts. State lives in memory only, the equivalent of `useState`: no storage, no backend. No real video playback, only the confirmation screen. No personalisation, no analytics SDK, no editor tool.
+
+### 3. The logistics
+
+**Features out** (from Won't Have): curator name, photo and bio (A7a) · "Why You'll Love This" reason line (A2a) · personalised or AI ordering (A5a, A5) · mood entry (A4) · Hidden Gem Badge (A3) · digest email (A6) · a full editor tool or scheduling screen · autoplay trailers and rotating hero banners · filters, Watch Party and Offline Download.
+
+**Edge cases**
+- A title goes offline after the editors publish: removed at render time. If fewer than 6 remain, the rail is hidden.
+- A poster fails to load: show a plain tile with the title, so the card still works.
+- A very long title: wrap to 2 lines and cut off the rest, never break the card layout.
+- The viewer presses Play twice: one confirmation, not two.
+- Power Users: the rail must not push Continue Watching off the first screen (Should), because their 4.8× sessions are the guardrail.
+- **Safety / hallucination guard:** No AI-written text appears on any card. Every title, year, runtime and genre comes from editor-entered data, and the prototype uses clearly fictional titles. If AI-drafted reasons are added later (A2a), they stay hidden until an editor approves them.
+
+**Decision log**
+1. **Fixed editor list, with no personalisation, byline or reason line in v1.** This lets any lift in browse-to-play be credited to curation alone, and keeps the build small enough for 2 engineers and 1 designer in Week 1. Byline (A7a) and reasons (A2a) are tested next, one at a time.
+2. **Holdout and event tracking are Should for the prototype, but required before launch.** They don't help the viewer choose, so they stay out of the prototype. They are needed to measure the 10% lift, so they move into the Module 5 experiment plan.
+
+**Evals**
+
+| # | Target | Type | Pass bar |
+|---|---|---|---|
+| E1 | Time-on-task: Home to pressing Play | Time on task | At most 30 seconds for at least 4 of 5 Wanderer test users |
+| E2 | Browse-to-play in prototype testing | Conversion | At least 45% of browsing test sessions start a Spotlight film (the M3 target, against a 41% baseline; directional with a small sample) |
+| E3 | Safety triggers | Safety | 0 unplayable cards shown in the normal, 3-offline and 7-offline states, and 0 AI-written text on screen. At launch, Power Users' sessions per week below 4.8× in the exposed group pauses the rollout. |
 
 _____
 
@@ -106,4 +191,6 @@ _____
 
 _A visual or interactive model of your proposed solution._
 
-_[screenshot or link to your prototype]_
+Prototype: [`04-roadmap/prototype.html`](prototype.html)
+
+It demonstrates the core flow of the Spotlight rail: a Wanderer sees 10 hand-picked films on the first screen of Home, taps one, and presses Play within 2 taps, with offline titles dropped and the rail hidden when fewer than 6 are playable.
